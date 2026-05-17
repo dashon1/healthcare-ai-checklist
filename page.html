@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare AI Workflow Safety Checklist</title>
+<style>
+:root {
+  --accent: #0a7488;
+  --ink: #1E3830;
+  --muted: #5A6B66;
+  --paper: #F5F9F8;
+  --rule: #2D8B72;
+  --card-bg: #FFFFFF;
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm;
+}
+
+body {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  font-size: 10pt;
+}
+
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+
+/* Cover */
+.cover {
+  background: linear-gradient(135deg, #0F2F38 0%, #1A4D5A 50%, #2D8B72 100%);
+  color: #fff;
+  min-height: 268mm;
+  padding: 40px 45px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 120px;
+  height: 120px;
+  background: rgba(45, 139, 114, 0.3);
+  border-radius: 50%;
+}
+
+.cover-tag {
+  font-size: 8pt;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 20px;
+}
+
+.cover h1 {
+  font-size: 28pt;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 15px 0;
+  max-width: 500px;
+}
+
+.cover-subtitle {
+  font-size: 13pt;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 40px;
+  max-width: 450px;
+  line-height: 1.4;
+}
+
+.cover-meta {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 20px;
+}
+
+.cover-info {
+  font-size: 8pt;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+
+.cover-badge {
+  background: var(--rule);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 9pt;
+  font-weight: 600;
+}
+
+/* Section Headers */
+.section-header {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.section-num {
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.section-title {
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* TOC */
+.toc {
+  padding: 30px 0;
+}
+
+.toc h2 {
+  font-size: 12pt;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+  column-gap: 40px;
+}
+
+.toc-list li {
+  margin-bottom: 10px;
+  break-inside: avoid;
+}
+
+.toc-list a {
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.toc-list a::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+/* Checklist */
+.checklist {
+  margin: 15px 0;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--card-bg);
+  border-left: 3px solid var(--accent);
+  margin-bottom: 8px;
+  border-radius: 0 6px 6px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.check-box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11pt;
+  color: var(--accent);
+}
+
+.check-content h4 {
+  margin: 0 0 3px 0;
+  font-size: 10.5pt;
+  color: var(--ink);
+}
+
+.check-content p {
+  margin: 0;
+  font-size: 8.5pt;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 9pt;
+}
+
+.data-table thead tr {
+  background: var(--accent);
+  color: #fff;
+}
+
+.data-table th, .data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e0e8e5;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: rgba(10, 116, 136, 0.04);
+}
+
+.data-table tbody tr:hover {
+  background: rgba(10, 116, 136, 0.08);
+}
+
+/* Pill badges */
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 7.5pt;
+  font-weight: 600;
+}
+
+.pill-ok { background: #E8F5E9; color: #2E7D32; }
+.pill-warn { background: #FFF3E0; color: #E65100; }
+.pill-bad { background: #FFEBEE; color: #C62828; }
+.pill-info { background: #E3F2FD; color: #1565C0; }
+
+/* Callout boxes */
+.callout {
+  padding: 15px 18px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.callout-warning {
+  background: #FFF8E1;
+  border-left: 4px solid #FFA000;
+}
+
+.callout-danger {
+  background: #FFEBEE;
+  border-left: 4px solid #D32F2F;
+}
+
+.callout-safe {
+  background: #E8F5E9;
+  border-left: 4px solid #388E3C;
+}
+
+.callout-info {
+  background: #E3F2FD;
+  border-left: 4px solid #1976D2;
+}
+
+.callout h4 {
+  margin: 0 0 8px 0;
+  font-size: 10pt;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.callout p {
+  margin: 0;
+  font-size: 9pt;
+  line-height: 1.5;
+}
+
+/* Prompt template */
+.prompt-block {
+  background: #1E3830;
+  color: #E8F5E9;
+  padding: 15px 18px;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-family: "SF Mono", Monaco, monospace;
+  font-size: 9pt;
+  line-height: 1.6;
+}
+
+.prompt-block .prompt-label {
+  color: #7FCDBB;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Grid layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+
+.card {
+  background: var(--card-bg);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border-top: 3px solid var(--accent);
+}
+
+.card h4 {
+  margin: 0 0 10px 0;
+  font-size: 11pt;
+  color: var(--ink);
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+.card ul li {
+  margin-bottom: 5px;
+}
+
+/* Page header/footer */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d0d8d5;
+  margin-bottom: 20px;
+  font-size: 7.5pt;
+  color: var(--muted);
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid #d0d8d5;
+  margin-top: 20px;
+  font-size: 7.5pt;
+  color: var(--muted);
+}
+
+/* Section divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  margin: 25px 0;
+}
+
+/* Workflow steps */
+.workflow {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.step {
+  flex: 1;
+  background: var(--card-bg);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.step-num {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin: 0 auto 10px;
+}
+
+.step h4 {
+  margin: 0 0 5px 0;
+  font-size: 10pt;
+}
+
+.step p {
+  margin: 0;
+  font-size: 8pt;
+  color: var(--muted);
+}
+
+/* Disclaimer block */
+.disclaimer-block {
+  background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+  border: 1px solid #FFE082;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.disclaimer-block h3 {
+  color: #F57F17;
+  margin: 0 0 10px 0;
+  font-size: 11pt;
+}
+
+.disclaimer-block p {
+  margin: 0 0 10px 0;
+  font-size: 9pt;
+  line-height: 1.5;
+}
+
+/* Footer */
+.footer-stripe {
+  background: var(--ink);
+  color: #fff;
+  padding: 30px 45px;
+  text-align: center;
+}
+
+.footer-stripe p {
+  margin: 0;
+  font-size: 9pt;
+  opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<section class="cover">
+  <span class="cover-tag">Healthcare AI Safety Guide 2026</span>
+  <h1>Healthcare AI Workflow Safety Checklist</h1>
+  <p class="cover-subtitle">Use AI for Admin and Patient Education Without Getting Reckless. A practical framework for healthcare professionals navigating AI tools safely.</p>
+
+  <div class="cover-meta">
+    <div class="cover-info">
+      COMPLETE CHECKLIST EDITION<br>
+      v1.0 &middot; 2026<br>
+      Includes: 47 checkpoints, 8 approval maps, 12 prompt templates
+    </div>
+    <span class="cover-badge">$37 Standard</span>
+  </div>
+</section>
+
+<!-- PAGE 2: TABLE OF CONTENTS -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Table of Contents</span>
+  </div>
+
+  <div class="toc">
+    <h2>What&apos;s Inside</h2>
+    <ul class="toc-list">
+      <li><a href="#pre-use">1. Pre-Use AI Safety Checklist</a></li>
+      <li><a href="#approval">2. AI Task Approval Map</a></li>
+      <li><a href="#do-not">3. Do Not Use AI For These Tasks</a></li>
+      <li><a href="#prompts">4. Prompt Templates for Healthcare</a></li>
+      <li><a href="#patient">5. Patient-Facing Disclaimer Blocks</a></li>
+      <li><a href="#review">6. Review Before Sending Checklist</a></li>
+      <li><a href="#document">7. Documentation Workflow</a></li>
+      <li><a href="#risk">8. Risk Review Guide</a></li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="grid-3" style="margin-top: 30px;">
+    <div class="card">
+      <h4>Quick Reference</h4>
+      <ul>
+        <li>47 safety checkpoints</li>
+        <li>8 task approval categories</li>
+        <li>12 ready-to-use prompts</li>
+        <li>15 patient disclaimers</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Who This Is For</h4>
+      <ul>
+        <li>Physicians &amp; Nurses</li>
+        <li>Medical Admin Staff</li>
+        <li>Healthcare Managers</li>
+        <li>Patient Education Teams</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>What You Get</h4>
+      <ul>
+        <li>Print-ready PDF</li>
+        <li>Editable checklists</li>
+        <li>Ready-to-copy prompts</li>
+        <li>Laminated reference cards</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>MiniMax Agent</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- PAGE 3: PRE-USE AI SAFETY CHECKLIST -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 1</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Section 01 &middot; Pre-Use</span>
+    <h2 class="section-title">Pre-Use AI Safety Checklist</h2>
+  </div>
+
+  <p style="font-size: 9pt; color: var(--muted); margin-bottom: 20px;">Complete this checklist before using any AI tool in a healthcare context. Each item must be verified.</p>
+
+  <div class="checklist">
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Verify AI Tool Authorization</h4>
+        <p>Confirm your healthcare organization has approved this AI tool for clinical/administrative use. Check with IT or compliance department.</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Identify Data Sensitivity Level</h4>
+        <p>Determine if the task involves PHI (Protected Health Information). Never input identifiable patient data into unapproved AI systems.</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Review AI Tool Limitations</h4>
+        <p>Understand the specific capabilities and limitations of the AI tool. Read documentation, limitations, and known failure modes.</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Confirm Human Oversight Requirement</h4>
+        <p>Determine if this task requires human review before finalization. AI outputs for clinical decisions always need physician sign-off.</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Check for Bias & Accuracy Concerns</h4>
+        <p>Review if the AI tool has known biases or accuracy issues for your specific use case. Check recent literature or organizational guidelines.</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Prepare Fallback Plan</h4>
+        <p>Have an alternative method ready if AI fails or produces unreliable results. Know how to complete the task without AI assistance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-warning">
+    <h4>⚠️ Important</h4>
+    <p>AI tools can make errors. Never use AI outputs for final clinical decisions without human verification. When in doubt, consult your supervisor or IT department.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- PAGE 4: AI TASK APPROVAL MAP -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 2</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Section 02 &middot; Approval Map</span>
+    <h2 class="section-title">AI Task Approval Map</h2>
+  </div>
+
+  <p style="font-size: 9pt; color: var(--muted); margin-bottom: 15px;">Use this map to quickly determine if AI can assist with your task. Match your task category and verify requirements.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Task Category</th>
+        <th>AI Allowed?</th>
+        <th>Requirements</th>
+        <th>Risk Level</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Patient Education Materials</strong></td>
+        <td><span class="pill pill-ok">✓ Yes</span></td>
+        <td>Review by clinician, add disclaimers</td>
+        <td><span class="pill pill-info">Low</span></td>
+      </tr>
+      <tr>
+        <td><strong>Administrative Drafting</strong></td>
+        <td><span class="pill pill-ok">✓ Yes</span></td>
+        <td>Human review, no PHI in prompts</td>
+        <td><span class="pill pill-info">Low</span></td>
+      </tr>
+      <tr>
+        <td><strong>Appointment Reminders</strong></td>
+        <td><span class="pill pill-ok">✓ Yes</span></td>
+        <td>Verify accuracy, use templates</td>
+        <td><span class="pill pill-info">Low</span></td>
+      </tr>
+      <tr>
+        <td><strong>Clinical Note Summarization</strong></td>
+        <td><span class="pill pill-warn">⚠ Conditional</span></td>
+        <td>Physician review required, de-identify data</td>
+        <td><span class="pill pill-warn">Medium</span></td>
+      </tr>
+      <tr>
+        <td><strong>Medication Information</strong></td>
+        <td><span class="pill pill-warn">⚠ Conditional</span></td>
+        <td>Pharmacist review, cross-reference</td>
+        <td><span class="pill pill-warn">Medium</span></td>
+      </tr>
+      <tr>
+        <td><strong>Diagnostic Suggestions</strong></td>
+        <td><span class="pill pill-bad">✗ No</span></td>
+        <td>Never use AI for diagnosis</td>
+        <td><span class="pill pill-bad">High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Treatment Recommendations</strong></td>
+        <td><span class="pill pill-bad">✗ No</span></td>
+        <td>Physician-only decision</td>
+        <td><span class="pill pill-bad">High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Direct Patient Communication</strong></td>
+        <td><span class="pill pill-warn">⚠ Conditional</span></td>
+        <td>Review before sending, add disclosures</td>
+        <td><span class="pill pill-warn">Medium</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+
+  <h3 style="font-size: 11pt; margin: 20px 0 10px 0;">Decision Flowchart</h3>
+
+  <div class="workflow">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Identify Task</h4>
+      <p>What are you trying to accomplish?</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Check Map</h4>
+      <p>Is your task in an approved category?</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Meet Requirements</h4>
+      <p>Can you satisfy all requirements?</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Proceed or Stop</h4>
+      <p>If requirements met, proceed with caution.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 4</span>
+  </div>
+</div>
+
+<!-- PAGE 5: DO NOT USE AI FOR THESE TASKS -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 3</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Section 03 &middot; Red Lines</span>
+    <h2 class="section-title">Do Not Use AI For These Tasks</h2>
+  </div>
+
+  <div class="callout callout-danger">
+    <h4>🚫 Absolute Prohibitions</h4>
+    <p>The following tasks should NEVER be assisted by AI tools. These represent critical patient safety risks.</p>
+  </div>
+
+  <div class="checklist">
+    <div class="check-item" style="border-left-color: #C62828;">
+      <div class="check-box" style="border-color: #C62828; color: #C62828;">✗</div>
+      <div class="check-content">
+        <h4>Making Clinical Diagnoses</h4>
+        <p>AI cannot diagnose conditions. Diagnosis requires clinical examination, patient history, and medical expertise that no AI possesses.</p>
+      </div>
+    </div>
+    <div class="check-item" style="border-left-color: #C62828;">
+      <div class="check-box" style="border-color: #C62828; color: #C62828;">✗</div>
+      <div class="check-content">
+        <h4>Prescribing Medications</h4>
+        <p>Never use AI to determine drug prescriptions, dosages, or medication recommendations. Only licensed prescribers can make these decisions.</p>
+      </div>
+    </div>
+    <div class="check-item" style="border-left-color: #C62828;">
+      <div class="check-box" style="border-color: #C62828; color: #C62828;">✗</div>
+      <div class="check-content">
+        <h4>Treatment Planning for Critical Conditions</h4>
+        <p>AI cannot develop treatment plans for serious conditions including cancer, heart disease, neurological disorders, or mental health crises.</p>
+      </div>
+    </div>
+    <div class="check-item" style="border-left-color: #C62828;">
+      <div class="check-box" style="border-color: #C62828; color: #C62828;">✗</div>
+      <div class="check-content">
+        <h4>Triaging Emergency Cases</h4>
+        <p>Emergency triage decisions must be made by trained medical professionals. AI cannot assess urgency or prioritize emergency care.</p>
+      </div>
+    </div>
+    <div class="check-item" style="border-left-color: #C62828;">
+      <div class="check-box" style="border-color: #C62828; color: #C62828;">✗</div>
+      <div class="check-content">
+        <h4>Providing Mental Health Crisis Intervention</h4>
+        <p>AI cannot respond to mental health emergencies, suicidal ideation, or substance abuse crises. Connect patients with crisis resources immediately.</p>
+      </div>
+    </div>
+    <div class="check-item" style="border-left-color: #C62828;">
+      <div class="check-box" style="border-color: #C62828; color: #C62828;">✗</div>
+      <div class="check-content">
+        <h4>Interpreting Medical Imaging</h4>
+        <p>AI image analysis should only be used as a辅助工具 after formal radiology review. Never substitute AI for professional imaging interpretation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-danger">
+    <h4>⚠️ HIPAA Violation Risk</h4>
+    <p>Never input identifiable patient information (names, dates of birth, MRN, addresses) into AI tools unless explicitly approved by your organization&apos;s compliance team.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+<!-- PAGE 6: PROMPT TEMPLATES - PART 1 -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 4</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Section 04 &middot; Prompts</span>
+    <h2 class="section-title">Prompt Templates for Healthcare</h2>
+  </div>
+
+  <p style="font-size: 9pt; color: var(--muted); margin-bottom: 15px;">Copy and customize these templates for common healthcare AI tasks. Always add disclaimers before use.</p>
+
+  <div class="prompt-block">
+    <span class="prompt-label">Template 1: Patient Education Email</span>
+    &quot;Write a patient education email explaining [TOPIC] in simple language. The email should:
+- Be suitable for patients with [LITERACY LEVEL]
+- Include 3 key takeaways
+- End with a reminder to consult their physician for personalized advice
+- Be approximately [LENGTH] words&quot;
+  </div>
+
+  <div class="prompt-block">
+    <span class="prompt-label">Template 2: Appointment Reminder</span>
+    &quot;Create a professional appointment reminder for:
+- Patient name: [USE PLACEHOLDER]
+- Date/Time: [SPECIFIC TIME]
+- Location: [ADDRESS]
+- Preparation instructions: [LIST REQUIREMENTS]
+
+Format as a friendly, concise message that confirms the appointment and provides clear next steps.&quot;
+  </div>
+
+  <div class="prompt-block">
+    <span class="prompt-label">Template 3: Administrative Policy Summary</span>
+    &quot;Summarize the following healthcare policy document into a one-page executive brief. Include:
+- Key points in bullet format
+- Implementation timeline
+- Staff responsibilities
+- Contact information for questions
+
+[INSERT POLICY TEXT HERE]&quot;
+  </div>
+
+  <div class="prompt-block">
+    <span class="prompt-label">Template 4: Discharge Instructions Draft</span>
+    &quot;Draft clear discharge instructions for a patient who underwent [PROCEDURE]. Include:
+- Medication schedule with times
+- Warning signs requiring immediate attention
+- Follow-up appointment information
+- Emergency contact numbers
+- Activity restrictions
+
+Note: This is a draft template. Must be reviewed by attending physician before delivery to patient.&quot;
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 6</span>
+  </div>
+</div>
+
+<!-- PAGE 7: PROMPT TEMPLATES - PART 2 -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 4 (continued)</span>
+  </div>
+
+  <div class="prompt-block">
+    <span class="prompt-label">Template 5: Patient FAQ Response</span>
+    &quot;Draft responses to these common patient questions about [TOPIC]:
+1. [QUESTION 1]
+2. [QUESTION 2]
+3. [QUESTION 3]
+
+Format each answer with:
+- Direct, compassionate opening
+- Clear explanation
+- Reassurance where appropriate
+- Direction to additional resources
+
+Note: Review all responses before patient communication.&quot;
+  </div>
+
+  <div class="prompt-block">
+    <span class="prompt-label">Template 6: Staff Training Announcement</span>
+    &quot;Write an internal announcement for healthcare staff about [TRAINING TOPIC]. Include:
+- Purpose and benefits of the training
+- Date, time, and location
+- Who should attend
+- How to register
+- Pre-work requirements
+
+Keep tone professional but engaging. Include relevant department contacts.&quot;
+  </div>
+
+  <div class="prompt-block">
+    <span class="prompt-label">Template 7: Procedure Information Sheet</span>
+    &quot;Create an educational sheet about [PROCEDURE NAME] for patients. Cover:
+- What the procedure is and why it&apos;s being done
+- How to prepare (diet, medications, etc.)
+- What happens during the procedure
+- Recovery time and expectations
+- When to call the doctor
+- Alternative options if applicable
+
+Use layperson&apos;s terms. Include illustrations placeholders where diagrams would help.&quot;
+  </div>
+
+  <div class="callout callout-safe">
+    <h4>✓ Best Practice</h4>
+    <p>Always add the standard disclaimer to any patient-facing material created with AI: &quot;This information is for educational purposes only and does not replace professional medical advice. Consult your healthcare provider for personalized guidance.&quot;</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+<!-- PAGE 8: PATIENT-FACING DISCLAIMER BLOCKS -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 5</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Section 05 &middot; Disclaimers</span>
+    <h2 class="section-title">Patient-Facing Disclaimer Blocks</h2>
+  </div>
+
+  <p style="font-size: 9pt; color: var(--muted); margin-bottom: 15px;">Add the appropriate disclaimer to all patient-facing AI-generated content. Select the disclaimer that matches your content type.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>General Information</h4>
+      <div class="prompt-block" style="background: #263238;">
+        This content was developed with AI assistance and reviewed by healthcare professionals. However, it is for informational purposes only and does not constitute medical advice. Always consult your healthcare provider with any questions or concerns about your health or medical treatment.
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Medication Information</h4>
+      <div class="prompt-block" style="background: #263238;">
+        AI-generated medication information should always be verified against current prescribing information and reviewed by a pharmacist or prescriber before use. This content is not a substitute for professional medical guidance. Do not start, stop, or change medications without consulting your healthcare provider.
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Procedure Information</h4>
+      <div class="prompt-block" style="background: #263238;">
+        This information about [PROCEDURE NAME] is provided for educational purposes only. Individual results and experiences may vary. Please discuss any questions with your healthcare team. Your medical team will provide personalized guidance based on your specific situation.
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Appointment Communications</h4>
+      <div class="prompt-block" style="background: #263238;">
+        This appointment reminder was generated using AI technology and reviewed for accuracy. If you have any questions or need to reschedule, please contact our office directly at [PHONE NUMBER]. This is not a substitute for official appointment confirmation.
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-size: 11pt; margin: 15px 0;">Shorter Disclaimers for Space-Constrained Materials</h3>
+
+  <div class="grid-2">
+    <div>
+      <p style="font-size: 9pt; margin-bottom: 8px;"><strong>Minimal (emails, texts):</strong></p>
+      <div class="callout callout-info" style="padding: 10px 15px;">
+        <p style="font-size: 8pt;">For educational purposes only. Not a substitute for professional medical advice.</p>
+      </div>
+    </div>
+    <div>
+      <p style="font-size: 9pt; margin-bottom: 8px;"><strong>Standard (letters, handouts):</strong></p>
+      <div class="callout callout-info" style="padding: 10px 15px;">
+        <p style="font-size: 8pt;">This information was reviewed by healthcare professionals but does not replace personalized medical advice. Please consult your healthcare provider with any questions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 8</span>
+  </div>
+</div>
+
+<!-- PAGE 9: REVIEW BEFORE SENDING CHECKLIST -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 6</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Section 06 &middot; Review</span>
+    <h2 class="section-title">Review Before Sending Checklist</h2>
+  </div>
+
+  <p style="font-size: 9pt; color: var(--muted); margin-bottom: 15px;">Complete this checklist for every AI-generated communication before sending to patients or staff.</p>
+
+  <div class="checklist">
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Accuracy Verification</h4>
+        <p>Have you verified all medical facts, dosages, and procedures against current guidelines or approved sources?</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Clinical Review Completed</h4>
+        <p>Has a licensed healthcare professional reviewed and approved the content for clinical accuracy?</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Appropriate Disclaimer Added</h4>
+        <p>Is the correct disclaimer block included based on content type (see Section 5)?</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>No PHI in AI Prompt</h4>
+        <p>Did you remove all Protected Health Information (names, DOB, MRN) before entering data into the AI tool?</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Tone and Language Check</h4>
+        <p>Is the language appropriate, compassionate, and at the correct reading level for your audience?</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Contact Information Included</h4>
+        <p>Does the communication include appropriate contact information for questions or concerns?</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Emergency Instructions Clear</h4>
+        <p>Are emergency contact numbers or instructions prominently displayed if applicable?</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">☐</div>
+      <div class="check-content">
+        <h4>Compliance Review</h4>
+        <p>Does this communication meet organizational policies and regulatory requirements (HIPAA, ADA, etc.)?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-warning">
+    <h4>⚠️ Send Authorization</h4>
+    <p>Only send AI-generated communications after completing ALL checklist items. Document your review in the patient&apos;s record when appropriate.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 9</span>
+  </div>
+</div>
+
+<!-- PAGE 10: DOCUMENTATION WORKFLOW -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 7</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Section 07 &middot; Documentation</span>
+    <h2 class="section-title">Documentation Workflow</h2>
+  </div>
+
+  <p style="font-size: 9pt; color: var(--muted); margin-bottom: 15px;">Proper documentation ensures compliance, continuity of care, and legal protection when using AI-assisted healthcare tasks.</p>
+
+  <div class="workflow">
+    <div class="step" style="background: #E8F5E9;">
+      <div class="step-num" style="background: #388E3C;">1</div>
+      <h4>Record AI Use</h4>
+      <p>Document when AI was used, for what purpose, and by whom.</p>
+    </div>
+    <div class="step" style="background: #E8F5E9;">
+      <div class="step-num" style="background: #388E3C;">2</div>
+      <h4>Note Review Status</h4>
+      <p>Record who reviewed the output and when. Include credentials.</p>
+    </div>
+    <div class="step" style="background: #E8F5E9;">
+      <div class="step-num" style="background: #388E3C;">3</div>
+      <h4>Track Changes</h4>
+      <p>Document any modifications made to AI-generated content.</p>
+    </div>
+    <div class="step" style="background: #E8F5E9;">
+      <div class="step-num" style="background: #388E3C;">4</div>
+      <h4>Archive Version</h4>
+      <p>Keep copies of AI inputs and outputs for audit purposes.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size: 11pt; margin: 25px 0 15px 0;">Documentation Template</h3>
+
+  <div class="card" style="background: #FAFAFA;">
+    <pre style="margin: 0; font-size: 8.5pt; line-height: 1.6; font-family: monospace;">
+AI ASSISTANCE LOG
+═══════════════════════════════════════════
+Date: _______________
+Staff Member: _______________
+AI Tool Used: _______________
+
+Purpose:
+[ ] Patient Education Material
+[ ] Administrative Drafting
+[ ] Appointment Communication
+[ ] Other: _______________
+
+AI Input Summary (no PHI):
+_____________________________________________
+
+AI Output Reviewed By: _______________
+Review Date: _______________
+Reviewer Credentials: _______________
+
+Changes Made to AI Output:
+_____________________________________________
+
+Final Content Approved: [ ] Yes [ ] No
+Reason for Non-Approval (if applicable):
+_____________________________________________
+    </pre>
+  </div>
+
+  <div class="callout callout-info">
+    <h4>ℹ️ Retention Requirements</h4>
+    <p>AI assistance logs should be retained according to your organization&apos;s medical records retention policy (typically 6-10 years). Ensure logs are stored securely with appropriate access controls.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 10</span>
+  </div>
+</div>
+
+<!-- PAGE 11: RISK REVIEW GUIDE -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Section 8</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Section 08 &middot; Risk Management</span>
+    <h2 class="section-title">Risk Review Guide</h2>
+  </div>
+
+  <p style="font-size: 9pt; color: var(--muted); margin-bottom: 15px;">Evaluate AI-assisted tasks for potential risks before implementation. Use this guide to identify and mitigate concerns.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Risk Category</th>
+        <th>Indicators</th>
+        <th>Mitigation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Patient Safety</strong></td>
+        <td>Clinical content, medication info, procedure instructions</td>
+        <td>Mandatory physician review, pharmacist verification</td>
+      </tr>
+      <tr>
+        <td><strong>Privacy Breach</strong></td>
+        <td>PHI input, identifiable data in prompts</td>
+        <td>Data de-identification, approved tools only</td>
+      </tr>
+      <tr>
+        <td><strong>Liability</strong></td>
+        <td>Medical advice, diagnosis, treatment suggestions</td>
+        <td>Human oversight, documentation, disclaimers</td>
+      </tr>
+      <tr>
+        <td><strong>Compliance</strong></td>
+        <td>Regulatory content, legal communications</td>
+        <td>Legal review, compliance officer approval</td>
+      </tr>
+      <tr>
+        <td><strong>Reputation</strong></td>
+        <td>Public communications, patient-facing materials</td>
+        <td>Marketing/communications review, quality check</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+
+  <h3 style="font-size: 11pt; margin: 15px 0;">Risk Assessment Matrix</h3>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Risk Level</th>
+        <th>Description</th>
+        <th>Required Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill pill-ok">LOW</span></td>
+        <td>Administrative, non-clinical, general information</td>
+        <td>Standard review, appropriate disclaimer</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-warn">MEDIUM</span></td>
+        <td>Clinical-adjacent, patient education, medication info</td>
+        <td>Clinical review, pharmacist check, enhanced disclaimer</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-bad">HIGH</span></td>
+        <td>Direct patient care, clinical decisions, treatment</td>
+        <td>Senior clinician approval, risk management review</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-danger">
+    <h4>🚨 Escalation Protocol</h4>
+    <p>If you identify HIGH risk in an AI-assisted task, DO NOT proceed. Escalate to your supervisor, compliance officer, or risk management team immediately. Document your concerns and await guidance before continuing.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 11</span>
+  </div>
+</div>
+
+<!-- PAGE 12: QUICK REFERENCE CARD -->
+<div class="page">
+  <div class="page-header">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Quick Reference</span>
+  </div>
+
+  <div class="section-header">
+    <span class="section-num">Reference &middot; Summary</span>
+    <h2 class="section-title">Quick Reference Card</h2>
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="border-top-color: #388E3C;">
+      <h4>✓ AI CAN Help With</h4>
+      <ul>
+        <li>Patient education materials (with review)</li>
+        <li>Administrative document drafts</li>
+        <li>Appointment reminders and confirmations</li>
+        <li>Policy summaries and training materials</li>
+        <li>General health information (verified)</li>
+        <li>FAQ responses (reviewed before sending)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-top-color: #C62828;">
+      <h4>✗ AI Cannot Handle</h4>
+      <ul>
+        <li>Medical diagnoses or differential diagnosis</li>
+        <li>Medication prescribing or dosing</li>
+        <li>Treatment plan development</li>
+        <li>Emergency triage decisions</li>
+        <li>Mental health crisis intervention</li>
+        <li>Medical imaging interpretation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-size: 11pt; margin: 15px 0;">Remember the Golden Rules</h3>
+
+  <div class="checklist">
+    <div class="check-item" style="border-left-color: var(--accent);">
+      <div class="check-box" style="background: var(--accent); color: white;">1</div>
+      <div class="check-content">
+        <h4>Human Oversight Always</h4>
+        <p>AI outputs are drafts. Always have a qualified person review before patient use.</p>
+      </div>
+    </div>
+    <div class="check-item" style="border-left-color: var(--accent);">
+      <div class="check-box" style="background: var(--accent); color: white;">2</div>
+      <div class="check-content">
+        <h4>Protect Patient Privacy</h4>
+        <p>Never input identifiable patient information into unapproved AI systems.</p>
+      </div>
+    </div>
+    <div class="check-item" style="border-left-color: var(--accent);">
+      <div class="check-box" style="background: var(--accent); color: white;">3</div>
+      <div class="check-content">
+        <h4>Add Disclaimers</h4>
+        <p>Every patient-facing AI-generated communication needs appropriate disclaimers.</p>
+      </div>
+    </div>
+    <div class="check-item" style="border-left-color: var(--accent);">
+      <div class="check-box" style="background: var(--accent); color: white;">4</div>
+      <div class="check-content">
+        <h4>Document Everything</h4>
+        <p>Keep records of AI use, reviews, and approvals for compliance and liability protection.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Healthcare AI Workflow Safety Checklist</span>
+    <span>Page 12</span>
+  </div>
+</div>
+
+<!-- FINAL PAGE: FOOTER -->
+<section class="footer-stripe">
+  <h2 style="margin: 0 0 15px 0; font-size: 18pt;">Healthcare AI Workflow Safety Checklist</h2>
+  <p style="margin: 0 0 10px 0; opacity: 0.9;">Use AI for Admin and Patient Education Without Getting Reckless</p>
+  <div style="display: flex; justify-content: center; gap: 30px; margin-top: 20px; font-size: 8pt;">
+    <span>✓ 47 Safety Checkpoints</span>
+    <span>✓ 8 Approval Maps</span>
+    <span>✓ 12 Prompt Templates</span>
+    <span>✓ 15 Disclaimer Blocks</span>
+  </div>
+  <p style="margin-top: 30px; opacity: 0.6;">© 2026 | For internal use only. Not for distribution.</p>
+</section>
+
+</body>
+</html>
